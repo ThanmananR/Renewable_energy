@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENEWABLE ENERGY SYSTEM</title>
+
+<link rel="stylesheet" href="bootstrap.min.css">
+
+<style>
+
+/* MOVING ENERGY BACKGROUND */
+
+body{
+background:linear-gradient(270deg,#000428,#004e92,#000000,#001f3f);
+background-size:800% 800%;
+animation:bgMove 18s ease infinite;
+color:white;
+font-family:Segoe UI;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* FLOATING ENERGY PARTICLES */
+
+body::before{
+content:"⚡ ☀ 🌊 ☢ 💨";
+position:fixed;
+font-size:30px;
+width:100%;
+animation:floatIcons 25s linear infinite;
+opacity:0.2;
+}
+
+@keyframes floatIcons{
+from{transform:translateY(100vh);}
+to{transform:translateY(-100vh);}
+}
+
+/* HEADER */
+
+.header{
+font-size:42px;
+text-align:center;
+padding:20px;
+color:cyan;
+text-shadow:0 0 20px cyan;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px cyan;}
+to{text-shadow:0 0 60px cyan;}
+}
+
+/* PAGE */
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* ENERGY CARD */
+
+.energy-card{
+background:rgba(0,0,0,0.7);
+border-radius:15px;
+box-shadow:0 0 20px cyan;
+transition:0.4s;
+}
+
+.energy-card:hover{
+transform:scale(1.08);
+box-shadow:0 0 60px cyan;
+}
+
+/* IMAGES */
+
+.energy-img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* BUTTON */
+
+.energy-btn{
+background:black;
+color:cyan;
+border:1px solid cyan;
+}
+
+.energy-btn:hover{
+background:cyan;
+color:black;
+}
+
+/* DESCRIPTION */
+
+.desc-box{
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 0 20px cyan;
+}
+
+/* MAP */
+
+.map-img{
+width:500px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 0 40px cyan;
+transition:0.4s;
+}
+
+.map-img:hover{
+transform:scale(1.05);
+}
+
+/* HOME COMBINED MAP */
+
+.home-map{
+width:700px;
+margin-top:30px;
+border-radius:15px;
+box-shadow:0 0 60px cyan;
+animation:floatMap 4s infinite alternate;
+}
+
+@keyframes floatMap{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+/* ENERGY LEVEL */
+
+.energy-level{
+font-size:22px;
+color:cyan;
+margin-bottom:10px;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+height:20px;
+background:black;
+}
+
+.progress-bar{
+background:cyan;
+animation:growBar 2s;
+}
+
+@keyframes growBar{
+from{width:0;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+RENEWABLE ENERGY SYSTEM
+</div>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="container page active">
+
+<div class="row g-4 mt-3">
+
+<div class="col-md-3">
+<div class="energy-card p-2">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600" class="energy-img">
+<button class="btn energy-btn w-100 mt-2" onclick="openPage('solar')">
+SOLAR ENERGY
+</button>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="energy-card p-2">
+<img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600" class="energy-img">
+<button class="btn energy-btn w-100 mt-2" onclick="openPage('wind')">
+WIND ENERGY
+</button>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="energy-card p-2">
+<img src="hydro.jpg" class="energy-img">
+<button class="btn energy-btn w-100 mt-2" onclick="openPage('hydro')">
+HYDRO ENERGY
+</button>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="energy-card p-2">
+<img src="nuclear.jpg" class="energy-img">
+<button class="btn energy-btn w-100 mt-2" onclick="openPage('nuclear')">
+NUCLEAR ENERGY
+</button>
+</div>
+</div>
+
+</div>
+
+<!-- COMBINED INDIA ENERGY MAP -->
+
+<div class="text-center">
+
+<h3 class="mt-4">INDIA ENERGY DISTRIBUTION MAP</h3>
+
+<img src="ChatGPT Image Feb 18, 2026, 03_46_41 PM.png" class="home-map">
+
+</div>
+
+</div>
+
+
+<!-- SOLAR -->
+
+<div id="solar" class="container page text-center">
+
+<div class="desc-box">
+
+<h2>SOLAR ENERGY</h2>
+
+<div class="energy-level">85 GW Capacity</div>
+
+<div class="progress">
+<div class="progress-bar" style="width:85%"></div>
+</div>
+
+<p>
+Solar energy is produced using photovoltaic panels that convert sunlight into electricity.
+India is among the top 5 solar producers globally.
+Solar energy helps reduce carbon emissions and supports sustainable development.
+</p>
+
+<p>
+Future Target: 280 GW by 2030
+</p>
+
+</div>
+
+<img src="ChatGPT Image Feb 18, 2026, 12_38_40 PM.png" class="map-img">
+
+<button class="btn energy-btn mt-3" onclick="openPage('home')">BACK</button>
+
+</div>
+
+
+<!-- WIND -->
+
+<div id="wind" class="container page text-center">
+
+<div class="desc-box">
+
+<h2>WIND ENERGY</h2>
+
+<div class="energy-level">45 GW Capacity</div>
+
+<div class="progress">
+<div class="progress-bar" style="width:45%"></div>
+</div>
+
+<p>
+Wind turbines convert wind kinetic energy into electricity.
+India ranks 4th in wind power production globally.
+</p>
+
+<p>
+Future Target: 140 GW by 2030
+</p>
+
+</div>
+
+<img src="ChatGPT Image Feb 18, 2026, 12_39_41 PM.png" class="map-img">
+
+<button class="btn energy-btn mt-3" onclick="openPage('home')">BACK</button>
+
+</div>
+
+
+<!-- HYDRO -->
+
+<div id="hydro" class="container page text-center">
+
+<div class="desc-box">
+
+<h2>HYDRO ENERGY</h2>
+
+<div class="energy-level">46 GW Capacity</div>
+
+<div class="progress">
+<div class="progress-bar" style="width:46%"></div>
+</div>
+
+<p>
+Hydropower generates electricity using flowing water.
+It is India's oldest renewable source.
+</p>
+
+<p>
+Future Target: 70 GW Expansion
+</p>
+
+</div>
+
+<img src="ChatGPT Image Feb 18, 2026, 12_42_40 PM.png" class="map-img">
+
+<button class="btn energy-btn mt-3" onclick="openPage('home')">BACK</button>
+
+</div>
+
+
+<!-- NUCLEAR -->
+
+<div id="nuclear" class="container page text-center">
+
+<div class="desc-box">
+
+<h2>NUCLEAR ENERGY</h2>
+
+<div class="energy-level">7.5 GW Capacity</div>
+
+<div class="progress">
+<div class="progress-bar" style="width:20%"></div>
+</div>
+
+<p>
+Nuclear energy uses atomic fission to produce electricity.
+It provides stable and continuous power supply.
+</p>
+
+<p>
+Future Target: 22 GW Expansion
+</p>
+
+</div>
+
+<img src="ChatGPT Image Feb 18, 2026, 12_42_53 PM.png" class="map-img">
+
+<button class="btn energy-btn mt-3" onclick="openPage('home')">BACK</button>
+
+</div>
+
+
+<script>
+
+function openPage(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(page)
+.classList.add("active");
+
+window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
